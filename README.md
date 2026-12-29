@@ -1,5 +1,7 @@
 # EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter
 
+![EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter](media/banner.png)
+
 Audit **CycloneDX / SPDX SBOMs**, **`security.txt`**, and **`.cra-enisa.json`** readiness manifests against **Regulation (EU) 2024/2847 (EU Cyber Resilience Act)** - Article 14 reporting (**in force since September 11, 2026**: `24h` early warning, `72h` detailed notification, `14-day` final report) and Annex I Part II SBOM completeness (full compliance **December 11, 2027**).
 
 > Technical SBOM/config conformance preflight only; not legal advice or ENISA certification under Regulation (EU) 2024/2847.
