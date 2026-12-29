@@ -1,0 +1,95 @@
+{
+  "name": "eu-cra-sbom-art14-linter",
+  "displayName": "EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter",
+  "description": "Free local CycloneDX/SPDX SBOM, security.txt & EU Cyber Resilience Act Art. 14 (24h/72h/14d ENISA SRP) linter for Reg (EU) 2024/2847.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/eu-cra-sbom-art14-linter.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/eu-cra-sbom-enisa-kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=eu_cra_2026",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "eu cra",
+    "cyber resilience act",
+    "sbom",
+    "cyclonedx",
+    "spdx",
+    "enisa",
+    "sarif"
+  ],
+  "activationEvents": [
+    "onCommand:euCraLinter.scanWorkspace",
+    "onCommand:euCraLinter.verifyLiveGateway",
+    "onCommand:euCraLinter.exportSarifReport",
+    "onCommand:euCraLinter.activateKey",
+    "onCommand:euCraLinter.openUpgrade",
+    "onCommand:euCraLinter.copyExpenseNote",
+    "onView:euCraLinterView",
+    "workspaceContains:**/bom.json",
+    "workspaceContains:**/*.cdx.json",
+    "workspaceContains:**/*.spdx.json",
+    "workspaceContains:**/*cra*.json",
+    "workspaceContains:**/security.txt",
+    "onLanguage:json"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/euCra.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "eu-cra-sbom-art14-linter",
+          "title": "EU CRA SBOM Linter",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "eu-cra-sbom-art14-linter": [
+        {
+          "id": "euCraLinterView",
+          "name": "CRA Art. 14 & SBOM Checks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "euCraLinter.scanWorkspace",
+        "title": "EU CRA Linter: Scan Workspace SBOM & Art. 14 (Free Local)"
+      },
+      {
+        "command": "euCraLinter.verifyLiveGateway",
+        "title": "EU CRA Linter: Run Hosted Preflight (2 free calls/day per IP)"
+      },
+      {
+        "command": "euCraLinter.exportSarifReport",
+        "title": "EU CRA Linter: Export SARIF 2.1.0 & PR Report ($9 Solo / $49 Team)"
+      },
+      {
+        "command": "euCraLinter.activateKey",
+        "title": "EU CRA Linter: Activate Pass Key or Creem Checkout ID"
+      },
+      {
+        "command": "euCraLinter.openUpgrade",
+        "title": "EU CRA Linter: Unlock $9 30d Solo Pass or $49 90d Team Pass"
+      },
+      {
+        "command": "euCraLinter.copyExpenseNote",
+        "title": "EU CRA Linter: Copy Manager Expense Note (PDF/VAT Receipt)"
+      }
+    ]
+  }
+}
