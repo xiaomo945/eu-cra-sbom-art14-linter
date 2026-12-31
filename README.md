@@ -22,3 +22,7 @@ Audit **CycloneDX / SPDX SBOMs**, **`security.txt`**, and **`.cra-enisa.json`** 
 npm test
 npm run package
 ```
+
+## Feedback & Reviews
+
+Found a real issue caught before CI/prod? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-cra-sbom-art14-linter&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
