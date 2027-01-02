@@ -4,6 +4,11 @@
 
 **[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-cra-sbom-art14-linter)** · Quick Open: `ext install flyinghippo.eu-cra-sbom-art14-linter`
 
+```bash
+code --install-extension flyinghippo.eu-cra-sbom-art14-linter
+```
+
+
 
 Audit **CycloneDX / SPDX SBOMs**, **`security.txt`**, and **`.cra-enisa.json`** readiness manifests against **Regulation (EU) 2024/2847 (EU Cyber Resilience Act)** - Article 14 reporting (**in force since September 11, 2026**: `24h` early warning, `72h` detailed notification, `14-day` final report) and Annex I Part II SBOM completeness (full compliance **December 11, 2027**).
 
