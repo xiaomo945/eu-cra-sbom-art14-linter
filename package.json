@@ -1,15 +1,15 @@
 {
   "name": "eu-cra-sbom-art14-linter",
-  "displayName": "EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter",
+  "displayName": "EU Cyber Resilience Act (CRA) SBOM & Art. 14 Linter",
   "description": "Free local CycloneDX/SPDX SBOM, security.txt & EU Cyber Resilience Act Art. 14 (24h/72h/14d ENISA SRP) linter for Reg (EU) 2024/2847.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/xiaomo945/eu-cra-sbom-art14-linter.git"
   },
-  "homepage": "https://tryouraitools.com/tools/eu-cra-sbom-enisa-kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=eu_cra_2026",
+  "homepage": "https://tryouraitools.com/tools/eu-cra-sbom-enisa-kit/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=eu_cra_2026",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.85.0"
@@ -19,6 +19,9 @@
     "Other"
   ],
   "keywords": [
+    "eu cyber resilience act",
+    "cra sbom",
+    "enisa art 14",
     "eu cra",
     "cyber resilience act",
     "sbom",

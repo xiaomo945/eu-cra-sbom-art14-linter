@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2027-01-02)
+- Added above-the-fold CTA bar, linked SecOps `/docs`, corrected `utm_source=vscode_mkt`, and boosted `EU Cyber Resilience Act` displayName/keywords.
+- Added OPC LICENSE `<Override>` in `build-vsix.mjs`.
+
 ## 1.0.1 (2026-12-29)
 - Embedded PMM `1200x627` preview banner (`media/banner.png`) locally inside VSIX above the fold for zero-external-dependency marketplace display.
 
