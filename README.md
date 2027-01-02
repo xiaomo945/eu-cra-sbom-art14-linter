@@ -4,11 +4,19 @@
 
 ![EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter](media/banner.png)
 
+![EU CRA 2026/2027 SBOM & Art. 14 Overview](media/eu-cra-sbom-art14-readme-1200x627.png)
+
 **[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-cra-sbom-art14-linter)** · Quick Open: `ext install flyinghippo.eu-cra-sbom-art14-linter`
 
 ```bash
 code --install-extension flyinghippo.eu-cra-sbom-art14-linter
 ```
+
+## Try in 5 Seconds (No SBOM File Needed)
+1. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS).
+2. Run **`EU CRA Linter: 1-Click Try Sample Broken SBOM (5s Demo)`**.
+3. Inspect the instant red/green scorecard flagging missing Annex I Part II SBOM fields and Art. 14 `24h` reporting gaps locally before running on production repos.
+4. Optional: after purchasing a Hosted MCP Pass, click **Open in VS Code & Auto-Activate** on the `/claim` receipt page (`checkout_id` only, stored in VS Code `SecretStorage`, zero raw keys in URLs).
 
 
 
