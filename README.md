@@ -2,7 +2,9 @@
 
 > **Free Local Preflight** (SBOM stays on disk) | **[Free Browser Score + ENISA Kit](https://tryouraitools.com/tools/eu-cra-sbom-enisa-kit/?utm_source=github&utm_medium=readme_top&utm_campaign=eu_cra_2026)** | **[$9 30d Hosted MCP Solo (1,000 calls)](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)** · **[$49 90d Team Pass (5 devs, 15,000 calls)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)** (one-time, zero auto-renew, shared across 5 Track B gateways; excludes `eu-trade-api.tryouraitools.com`) · **[Claim API Key](https://secops-api.tryouraitools.com/claim)**
 
-![EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter](media/banner.png)
+![EU CRA 2026/2027 SBOM & Art. 14 ENISA Linter](media/hero-linear-1200x627.png)
+
+![EU CRA 2026/2027 5s Red/Green Demo](media/demo-5s.gif)
 
 ![EU CRA 2026/2027 SBOM & Art. 14 Overview](media/eu-cra-sbom-art14-readme-1200x627.png)
 
