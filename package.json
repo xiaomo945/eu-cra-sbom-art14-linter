@@ -2,7 +2,7 @@
   "name": "eu-cra-sbom-art14-linter",
   "displayName": "EU Cyber Resilience Act (CRA) SBOM & Art. 14 Linter",
   "description": "Free local CycloneDX/SPDX SBOM, security.txt & EU Cyber Resilience Act Art. 14 (24h/72h/14d ENISA SRP) linter for Reg (EU) 2024/2847.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -31,6 +31,8 @@
     "sarif"
   ],
   "activationEvents": [
+    "onUri",
+    "onCommand:euCraLinter.trySampleDemo",
     "onCommand:euCraLinter.scanWorkspace",
     "onCommand:euCraLinter.verifyLiveGateway",
     "onCommand:euCraLinter.exportSarifReport",
@@ -69,6 +71,10 @@
       ]
     },
     "commands": [
+      {
+        "command": "euCraLinter.trySampleDemo",
+        "title": "EU CRA Linter: 1-Click Try Sample Broken SBOM (5s Demo)"
+      },
       {
         "command": "euCraLinter.scanWorkspace",
         "title": "EU CRA Linter: Scan Workspace SBOM & Art. 14 (Free Local)"

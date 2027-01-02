@@ -31,6 +31,7 @@ class CraTreeProvider {
   getChildren(el) {
     if (el) return [];
     const items = [
+      new CraItem('1-Click Try Sample Broken SBOM (5s Demo)', 'See Art. 14 red errors vs green fix', { command: 'euCraLinter.trySampleDemo', title: 'Try Sample Demo' }),
       new CraItem(this.hasKey ? 'Tier: KEY SAVED' : 'Tier: FREE (Local + 2 live calls/day per IP)', this.hasKey ? 'Click to update key' : 'Unlock $9 Solo / $49 Team', { command: this.hasKey ? 'euCraLinter.activateKey' : 'euCraLinter.openUpgrade', title: 'Manage Plan' }),
       new CraItem('Scan Workspace SBOM & Art. 14', 'CycloneDX, SPDX, security.txt, .cra-enisa.json', { command: 'euCraLinter.scanWorkspace', title: 'Scan' }),
       new CraItem('Run Hosted Preflight (2 free calls/day per IP)', 'Via secops-api.tryouraitools.com', { command: 'euCraLinter.verifyLiveGateway', title: 'Hosted Preflight' }),
@@ -96,6 +97,38 @@ function activate(context) {
   }
 
   context.subscriptions.push(
+    vscode.window.registerUriHandler({
+      async handleUri(uri) {
+        if (uri.path !== '/activate' && uri.path !== 'activate') return;
+        const params = new URLSearchParams(uri.query || '');
+        const rawCid = params.get('checkout_id') || params.get('checkoutId') || '';
+        const cid = extractCheckoutId(rawCid);
+        if (!cid) {
+          vscode.window.showErrorMessage('Invalid activation checkout_id in vscode:// link.');
+          return;
+        }
+        try {
+          const claimed = await claimKey(cid);
+          await context.secrets.store(SECRET_KEY_ID, claimed.apiKey);
+          await runScan();
+          vscode.window.showInformationMessage(`EU CRA Pro Auto-Activated (${claimed.tier.toUpperCase()} - ${formatAllowance(claimed.tier, claimed.monthlyQuota)}). Saved in SecretStorage.`);
+        } catch (err) {
+          vscode.window.showErrorMessage(`Auto-activation failed: ${err.message}`);
+        }
+      },
+    }),
+    vscode.commands.registerCommand('euCraLinter.trySampleDemo', () => {
+      const sampleJson = JSON.stringify({ earlyWarningSlaHours: 72, notificationSlaHours: 120, enisaSrpContact: '' });
+      const res = scanFileContent('sample-cra-enisa.json', sampleJson);
+      const nonce = String(Math.random()).slice(2, 12);
+      const rows = (res.findings || []).map((f) => `<li style="color:#fca5a5"><strong>[${f.severity}]</strong> <code>${f.code}</code> (${f.article}): ${String(f.detail || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`).join('');
+      const panel = vscode.window.createWebviewPanel('euCraSampleDemo', 'EU CRA Art. 14 5s Demo (Red vs Green)', vscode.ViewColumn.Beside, { enableScripts: true });
+      panel.webview.html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';"><style>body{font-family:var(--vscode-font-family,sans-serif);padding:16px;color:var(--vscode-foreground);line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}.box{border:1px solid var(--vscode-panel-border,#444);border-radius:8px;padding:12px}.red{border-color:#dc2626}.green{border-color:#16a34a}pre{font-size:11.5px;overflow-x:auto;background:var(--vscode-textCodeBlock-background,#1e1e1e);padding:10px;border-radius:6px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{padding:7px 12px;border:0;border-radius:6px;background:#059669;color:#fff;font-weight:600;cursor:pointer}button.sec{background:#334155}</style></head><body><h2>EU CRA Art. 14 Sample: ${res.findings.length} Real Violations Caught (Local $0)</h2><div class="grid"><div class="box red"><strong>BEFORE (Non-Compliant)</strong><ul>${rows}</ul></div><div class="box green"><strong>AFTER (Fixed .cra-enisa.json Snippet)</strong><pre>{\n  "earlyWarningSlaHours": 24,\n  "notificationSlaHours": 72,\n  "finalVulnReportDays": 14,\n  "enisaSrpContact": "security@example.org",\n  "supportEndDate": "2030-12-31"\n}</pre></div></div><div class="btns"><button id="web">Browser Free Score</button><button id="solo">Get $9 30d Hosted MCP (1,000 calls)</button><button id="team" class="sec">Get $49 90d Team (5 devs)</button><button id="act" class="sec">Activate Key</button></div><script nonce="${nonce}">const v=acquireVsCodeApi();document.getElementById('web').onclick=()=>v.postMessage({u:'https://tryouraitools.com/tools/eu-cra-sbom-enisa-kit/?utm_source=vscode_mkt&utm_medium=demo&utm_campaign=eu_cra_2026'});document.getElementById('solo').onclick=()=>v.postMessage({u:'${CREEM_SOLO_PASS_9_URL}'});document.getElementById('team').onclick=()=>v.postMessage({u:'${CREEM_TEAM_PASS_49_URL}'});document.getElementById('act').onclick=()=>v.postMessage({a:1});</script></body></html>`;
+      panel.webview.onDidReceiveMessage((m) => {
+        if (m.u) vscode.env.openExternal(vscode.Uri.parse(m.u));
+        else if (m.a) vscode.commands.executeCommand('euCraLinter.activateKey');
+      });
+    }),
     vscode.commands.registerCommand('euCraLinter.scanWorkspace', async () => {
       const { audit } = await runScan();
       const m = audit.metrics;
